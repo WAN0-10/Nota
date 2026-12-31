@@ -1,5 +1,4 @@
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:notes_v1/Pages/journal.dart';
 
 class JournalDatabase {
   List diaryEntries = [];
@@ -35,6 +34,6 @@ class JournalDatabase {
 
   //update database
   void updateDatabase() {
-    _myBox.put("DIARYENTRIES", Journal);
+    _myBox.put("DIARYENTRIES", diaryEntries);
   }
 }

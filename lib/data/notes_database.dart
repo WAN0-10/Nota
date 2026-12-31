@@ -1,6 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:notes_v1/Pages/notes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NotesDatabase {
   List notes = [];
@@ -41,11 +41,24 @@ class NotesDatabase {
 
   //load data from database
   void loadData() {
-    notes = _myBox.get("NOTES");
+    final stored = (_myBox.get("NOTES") as List?) ?? [];
+    notes = stored.map((item) {
+      final category = item[2];
+      return [
+        item[0],
+        item[1],
+        category is Color ? category : Color(category as int),
+      ];
+    }).toList();
   }
 
   //update database
   void updateDatabase() {
-    _myBox.put("NOTES", notes);
+    final stored = notes.map((item) => [
+      item[0],
+      item[1],
+      (item[2] as Color).toARGB32(),
+    ]).toList();
+    _myBox.put("NOTES", stored);
   }
 }
