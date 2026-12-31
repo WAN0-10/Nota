@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 class JournalTile extends StatelessWidget {
@@ -18,7 +18,7 @@ class JournalTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 25, right: 25, top: 25),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Slidable(
         endActionPane: ActionPane(
           motion: StretchMotion(),
@@ -33,10 +33,10 @@ class JournalTile extends StatelessWidget {
         ),
 
         child: Container(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.circular(12),
+            color: Theme.of(context).cardTheme.color,
+            borderRadius: BorderRadius.circular(22),
           ),
           child: Row(
             children: [
@@ -46,8 +46,8 @@ class JournalTile extends StatelessWidget {
                   children: [
                     Text(
                       "$day",
-                      style: const TextStyle(
-                        color: Colors.black,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -55,8 +55,8 @@ class JournalTile extends StatelessWidget {
                     Text(
                       month.substring(0, 3),
 
-                      style: const TextStyle(
-                        color: Colors.black,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .62),
                         fontSize: 14,
                         fontStyle: FontStyle.italic,
                         fontWeight: FontWeight.w100,
@@ -66,24 +66,19 @@ class JournalTile extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(width: 12),
+              const SizedBox(width: 12),
               Container(
                 height: 50, // Explicitly define the height
                 width: 2, // The line's thickness
-                color: Colors.black, // The line's color
+                color: Theme.of(context).colorScheme.primary.withValues(alpha: .35),
               ),
-              SizedBox(width: 12),
+              const SizedBox(width: 12),
               //Entry name
               Expanded(
                 child: Container(
                   width: double.infinity,
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: Colors.black, width: 1),
-                    ),
-                  ),
                   padding: EdgeInsets.only(bottom: 2),
-                  child: Text(journalEntry, maxLines: 2),
+                  child: Text(journalEntry, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(height: 1.45)),
                 ),
               ),
             ],

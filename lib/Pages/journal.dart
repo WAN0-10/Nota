@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:notes_v1/Utilities/Journal%20Utilities/journal_dialogue.dart';
@@ -32,6 +32,7 @@ class _JournalState extends State<Journal> {
 
   final _entry = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  final _search = TextEditingController();
 
   //delete task
   void deleteTask(int index) {
@@ -77,6 +78,7 @@ class _JournalState extends State<Journal> {
       db.updateDatabase();
     }
 
+    final filtered = db.diaryEntries.asMap().entries.where((e) => e.value[2].toString().toLowerCase().contains(_search.text.toLowerCase())).toList();
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
 
@@ -87,16 +89,22 @@ class _JournalState extends State<Journal> {
       ),
 
       //body
-      body: ListView.builder(
-        itemCount: db.diaryEntries.length,
-        itemBuilder: (context, index) {
-          return JournalTile(
-            journalEntry: db.diaryEntries[index][2],
-            day: db.diaryEntries[index][0],
-            month: db.diaryEntries[index][1],
-            deleteFunction: (context) => deleteTask(index),
-          );
-        },
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 100),
+        child: Column(children: [
+          Text('Journal', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 4),
+          Text('A quiet place for the moments that matter.', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .62))),
+          const SizedBox(height: 20),
+          TextField(controller: _search, onChanged: (_) => setState(() {}), decoration: const InputDecoration(prefixIcon: Icon(Icons.search_rounded), hintText: 'Search journal entries')),
+          const SizedBox(height: 14),
+          Expanded(child: filtered.isEmpty
+              ? const Center(child: Text('No journal entries found.'))
+              : ListView.builder(itemCount: filtered.length, itemBuilder: (_, i) {
+                  final index = filtered[i].key;
+                  return JournalTile(journalEntry: db.diaryEntries[index][2], day: db.diaryEntries[index][0], month: db.diaryEntries[index][1], deleteFunction: (_) => deleteTask(index));
+                })),
+        ]),
       ),
     );
   }

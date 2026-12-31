@@ -1,6 +1,6 @@
 // ignore_for_file: must_be_immutable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 class TodoTile extends StatelessWidget {
@@ -20,7 +20,7 @@ class TodoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 25, right: 25, top: 25),
+      padding: const EdgeInsets.only(bottom: 10),
       child: Slidable(
         endActionPane: ActionPane(
           motion: StretchMotion(),
@@ -34,10 +34,10 @@ class TodoTile extends StatelessWidget {
           ],
         ),
         child: Container(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           decoration: BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.circular(12),
+            color: Theme.of(context).cardTheme.color,
+            borderRadius: BorderRadius.circular(20),
           ),
           child: Row(
             children: [
@@ -45,7 +45,7 @@ class TodoTile extends StatelessWidget {
               Checkbox(
                 value: taskCompleted,
                 onChanged: onChanged,
-                activeColor: Colors.black,
+                activeColor: const Color(0xFF1F6D4D),
               ),
               //Task name
               Expanded(
@@ -57,6 +57,8 @@ class TodoTile extends StatelessWidget {
                       decoration: taskCompleted
                           ? TextDecoration.lineThrough
                           : TextDecoration.none,
+                      color: taskCompleted ? Theme.of(context).colorScheme.onSurface.withValues(alpha: .42) : null,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),

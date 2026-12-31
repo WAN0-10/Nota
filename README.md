@@ -7,11 +7,13 @@ This project is my first Flutter application. It started as a simple To-Do app a
 ## ✨ Features
 
 - ✅ **To-Do List**
-  - Create, manage, and track daily tasks
+  - Create, search, complete, and track daily tasks with progress
 - 🗒️ **Notes Panel**
-  - Quick notes for ideas, reminders, or anything that refuses to stay in your head
+  - Search and filter quick notes by category
 - 📓 **Daily Journal**
-  - A simple space for daily reflections or logs
+  - Search and browse daily reflections or logs
+- 🏠 **Dashboard**
+  - Live overview of tasks, notes, journal entries, and daily momentum
 - 🌗 **Dark / Light Mode**
   - Built-in theme toggle for day and night usage
 
@@ -41,10 +43,8 @@ This project was created to:
 
 ## 📌 Future Improvements
 
-- Data persistence
-- Search and filtering
-- Improved UI polish
 - Cross-device sync
+- Cloud backup
 
 ## 📚 Acknowledgements
 

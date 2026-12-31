@@ -1,5 +1,4 @@
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:notes_v1/Pages/todo_list.dart';
 
 class ToDoDataBase{
 
@@ -24,7 +23,7 @@ toDoList= _myBox.get("TODOLIST");
 
     //update database
 void updateDatabase(){
-  _myBox.put("TODOLIST", TodoList);
+  _myBox.put("TODOLIST", toDoList);
 }
 
 }

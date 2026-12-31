@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:notes_v1/Utilities/drawer.dart';
 import 'package:notes_v1/Utilities/theme_provider.dart';
@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Drawers(),
+      home: const Drawers(),
       theme: Provider.of<ThemeProvider>(context).themeData,
     );
   }
